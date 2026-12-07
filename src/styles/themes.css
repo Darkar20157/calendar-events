@@ -1,0 +1,40 @@
+/* Paleta: verde del Cañón del Combeima, rosa de los ocobos en flor y amarillo de balón. */
+:root {
+  color-scheme: light;
+  --background: #f2f6f3;
+  --surface: #ffffff;
+  --surface-2: #e7eeea;
+  --foreground: #11251e;
+  --muted: #53675f;
+  --border: #d3ded8;
+  --primary: #0f5c4a;
+  --primary-foreground: #ffffff;
+  --secondary: #f4c44e;
+  --secondary-foreground: #2c2204;
+  --accent: #c42d6c;
+  --accent-foreground: #ffffff;
+  --success: #17734a;
+  --warning: #8f5b00;
+  --danger: #b3261e;
+  --danger-foreground: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1814;
+  --surface: #12241e;
+  --surface-2: #19302a;
+  --foreground: #e8f1ed;
+  --muted: #9bb2a9;
+  --border: #27433a;
+  --primary: #5fd3ae;
+  --primary-foreground: #062219;
+  --secondary: #f4c44e;
+  --secondary-foreground: #2c2204;
+  --accent: #ff7fb0;
+  --accent-foreground: #3a0a1f;
+  --success: #6fd39d;
+  --warning: #f2bd58;
+  --danger: #ff8a80;
+  --danger-foreground: #33070a;
+}

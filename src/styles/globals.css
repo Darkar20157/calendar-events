@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button:not(:disabled), [role='button'], summary { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
+
+/* ---------- FullCalendar ---------- */
+.agenda .fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: var(--surface-2);
+  --fc-today-bg-color: color-mix(in srgb, var(--secondary) 18%, transparent);
+  --fc-list-event-hover-bg-color: var(--surface-2);
+  --fc-now-indicator-color: var(--accent);
+  font-size: 0.875rem;
+}
+.agenda .fc-scrollgrid { border-width: 0; }
+.agenda .fc-col-header-cell-cushion { padding: 0.6rem 0.25rem; color: var(--muted); font-weight: 600; text-transform: capitalize; }
+.agenda .fc-daygrid-day-number { padding: 0.4rem 0.55rem; font-family: var(--font-display); font-weight: 600; }
+.agenda .fc-day-other .fc-daygrid-day-number { opacity: 0.4; }
+.agenda .fc-daygrid-day, .agenda .fc-timegrid-slot-lane { cursor: default; }
+.agenda.is-editable .fc-daygrid-day { cursor: copy; }
+.agenda .fc-daygrid-event-harness { margin-inline: 2px; }
+.agenda a.fc-event { border: 0; background: transparent; cursor: pointer; color: var(--foreground); }
+.agenda .fc-daygrid-event.fc-event { white-space: normal; }
+.agenda .fc-daygrid-event.fc-event:hover { background: transparent; }
+.agenda a.fc-event .fc-event-main { padding: 0; color: var(--foreground); }
+.agenda .cal-chip {
+  width: 100%; height: 100%; min-width: 0; overflow: hidden;
+  border-radius: 0.5rem; padding: 0.25rem 0.45rem; line-height: 1.25;
+  background: color-mix(in srgb, var(--cat) 17%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--cat);
+}
+.agenda .fc-daygrid-more-link { color: var(--accent); font-weight: 700; padding-inline: 0.4rem; }
+.agenda .fc-popover { background: var(--surface); border-radius: 0.75rem; overflow: hidden; }
+.agenda .fc-list { border: 0; }
+.agenda .fc-list-day-cushion { background: var(--surface-2); text-transform: capitalize; }
+.agenda .fc-list-event { cursor: pointer; }
+.agenda .fc-list-event-dot { border-color: var(--cat, var(--primary)); }
+.agenda .fc-list-empty { background: transparent; color: var(--muted); }
+
+/* Móvil: el mes se vuelve un selector de días con puntos; el detalle va en la lista de abajo. */
+.agenda.is-compact .fc-daygrid-day { cursor: pointer; }
+.agenda.is-compact .fc-daygrid-day-frame { min-height: 3.25rem; display: flex; flex-direction: column; align-items: center; }
+.agenda.is-compact .fc-daygrid-day-events { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 0; margin: 0; }
+.agenda.is-compact .fc-daygrid-event-harness { margin: 0; }
+.agenda.is-compact .fc-daygrid-day-bottom { display: none; }
+.agenda.is-compact .cal-dot { display: block; width: 7px; height: 7px; border-radius: 99px; background: var(--cat); }
+.agenda.is-compact .is-selected { background: color-mix(in srgb, var(--primary) 16%, transparent); box-shadow: inset 0 0 0 2px var(--primary); }
