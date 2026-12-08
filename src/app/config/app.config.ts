@@ -2,9 +2,9 @@ export const APP_CONFIG = {
   name: 'Planes en Ibagué Deportes',
   shortName: 'Planes en Ibagué',
   /** Pon el logo oficial en /public (p. ej. "/logo.png") y escribe aquí su ruta. */
-  logoSrc: null as string | null,
+  logoSrc: "/logo.png",
   locale: 'es-CO',
-  demoAdmin: { email: 'admin@demo.co', password: 'demo1234' },
+  demoAdmin: { email: 'adminPI@demo.co', password: 'admin2027' },
 } as const
 
 /** Colores disponibles para los tipos de evento. */

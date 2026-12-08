@@ -2,7 +2,7 @@ const url = import.meta.env.VITE_SUPABASE_URL?.trim() ?? ''
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? ''
 
 if (Boolean(url) !== Boolean(anonKey)) {
-  throw new Error('Configura VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY juntas, o deja ambas vacías.')
+  throw new Error('Configura VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY juntas, o deja ambas vacías.')
 }
 
 export const env = {
