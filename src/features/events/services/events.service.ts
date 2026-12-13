@@ -8,6 +8,7 @@ export interface EventsService {
   create(input: EventInput): Promise<void>
   update(id: string, input: EventInput): Promise<void>
   remove(id: string): Promise<void>
+
 }
 
 export const eventsService: EventsService = env.isDemo ? demoEvents : supabaseEvents

@@ -20,6 +20,7 @@ type EventColumns = {
   category_id: string
 }
 type ParticipantColumns = { event_id: string; full_name: string }
+type LinkColumns = { event_id: string; url: string; title: string; provider: 'drive' | 'mega' }
 type MediaColumns = { event_id: string; storage_path: string; file_name: string; mime_type: string; size_bytes: number }
 
 export type Database = {
@@ -29,6 +30,7 @@ export type Database = {
       events: Table<Audit & EventColumns, EventColumns>
       participants: Table<Audit & ParticipantColumns, ParticipantColumns>
       event_media: Table<Audit & MediaColumns, MediaColumns>
+      event_links: Table<Audit & LinkColumns, LinkColumns>
       admin_users: Table<Audit & { user_id: string }, { user_id: string }>
     }
     Views: {

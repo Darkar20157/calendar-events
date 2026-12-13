@@ -11,7 +11,10 @@ function load(): DemoData {
   const seed = createSeed()
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...(JSON.parse(raw) as Omit<DemoData, 'media'>), media: seed.media }
+    if (raw) {
+      const saved = JSON.parse(raw) as Omit<DemoData, 'media' | 'links'> & { links?: DemoData['links'] }
+      return { ...saved, links: saved.links ?? [], media: seed.media }
+    }
   } catch {
     /* almacenamiento bloqueado o dañado: se usa la semilla */
   }
@@ -25,9 +28,9 @@ export function demoDb(): DemoData {
 
 export function saveDemo(): void {
   if (!data) return
-  const { categories, events, participants } = data
+  const { categories, events, participants, links } = data
   try {
-    localStorage.setItem(KEY, JSON.stringify({ categories, events, participants }))
+    localStorage.setItem(KEY, JSON.stringify({ categories, events, participants, links: links }))
   } catch {
     /* sin persistencia */
   }

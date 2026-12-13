@@ -1,5 +1,5 @@
 import { addDays } from 'date-fns'
-import type { EventCategory, MediaItem, Participant, SportEvent } from '@/types'
+import type { EventCategory, MediaItem, Participant, SportEvent, MediaLink } from '@/types'
 import { toDateKey } from '@/lib/utils/format'
 
 const now = new Date().toISOString()
@@ -36,6 +36,7 @@ export interface DemoData {
   events: SportEvent[]
   participants: Participant[]
   media: MediaItem[]
+  links: MediaLink[]
 }
 
 export function createSeed(): DemoData {
@@ -49,5 +50,5 @@ export function createSeed(): DemoData {
     const url = placeholder(`Foto de ejemplo ${i + 1}`, color)
     return { id: `m${i}`, eventId: 'e7', kind: 'image', url, downloadUrl: url, storagePath: '', fileName: `ejemplo-${i + 1}.svg`, mimeType: 'image/svg+xml', sizeBytes: url.length, createdAt: now }
   })
-  return { categories, events, participants, media }
+  return { categories, events, participants, media, links: [] }
 }

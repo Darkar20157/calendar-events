@@ -12,3 +12,14 @@ export interface MediaItem {
   sizeBytes: number
   createdAt: string
 }
+
+export type LinkProvider = 'drive' | 'mega'
+
+export interface MediaLink {
+  id: string
+  eventId: string
+  url: string
+  title: string
+  provider: LinkProvider
+  createdAt: string
+}

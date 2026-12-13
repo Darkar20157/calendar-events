@@ -6,6 +6,7 @@ const MESSAGES: Record<string, string> = {
   DUPLICATE_PARTICIPANT: 'Ese nombre ya está inscrito en este plan.',
   EVENT_CLOSED: 'Las inscripciones de este plan ya cerraron.',
   INVALID_NAME: 'Escribe un nombre válido.',
+  CAPACITY_BELOW_ENROLLED: 'Ya hay más inscritos que ese cupo.',
 }
 
 interface SupabaseFailure {
@@ -22,3 +23,5 @@ export function toAppError(error: SupabaseFailure, fallback = 'No pudimos comple
   console.error(error)
   return new AppError(fallback)
 }
+
+

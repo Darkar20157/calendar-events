@@ -29,6 +29,7 @@ export const demoEvents: EventsService = {
     db.events = db.events.filter((e) => e.id !== id)
     db.participants = db.participants.filter((p) => p.eventId !== id)
     db.media = db.media.filter((m) => m.eventId !== id)
+    db.links = db.links.filter((l) => l.eventId !== id)
     saveDemo()
   },
 }

@@ -6,18 +6,25 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState } from '@/components/ui/state'
 import { useMedia, useRemoveMedia } from '../hooks/useMedia'
+import { useMediaLinks } from '../hooks/useMediaLinks'
+import { LinkForm } from './LinkForm'
+import { LinkList } from './LinkList'
 import { MediaUploader } from './MediaUploader'
 
 export function EventGallery({ eventId, eventName, canManage }: { eventId: string; eventName: string; canManage: boolean }) {
   const { data, isPending, isError } = useMedia(eventId)
   const remove = useRemoveMedia(eventId)
+  const links = useMediaLinks(eventId)
+  const nothing = data?.length === 0 && links.data?.length === 0
 
   return (
     <div className="space-y-4">
       {canManage && <MediaUploader eventId={eventId} />}
+      {canManage && <LinkForm eventId={eventId} />}
+      <LinkList eventId={eventId} canManage={canManage} />
       {isPending && <Skeleton className="h-48" />}
       {isError && <p role="alert" className="text-danger">No pudimos cargar la galería.</p>}
-      {data?.length === 0 && <EmptyState icon={Images} title="Todavía no hay fotos ni videos" description="Se publican después del encuentro." />}
+      {nothing && <EmptyState icon={Images} title="Todavía no hay fotos ni videos" description="Se publican después del encuentro." />}
       {data && data.length > 0 && (
         <MediaGrid
           items={data}
@@ -32,7 +39,7 @@ export function EventGallery({ eventId, eventName, canManage }: { eventId: strin
           ) : undefined}
         />
       )}
-      {!canManage && data && data.length > 0 && (
+      {!canManage && ((data?.length ?? 0) > 0 || (links.data?.length ?? 0) > 0) && (
         <p className="text-sm text-muted">
           ¿Apareces en un archivo y quieres que lo retiremos?{' '}
           {env.contactEmail ? (
